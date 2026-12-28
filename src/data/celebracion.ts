@@ -16,7 +16,7 @@ export const celebracion = {
   apellidos: 'Choque García',
   titulo: 'Mis 18 Años',
   iniciales: ['Y', '18'],
-  padres: ['Brunilda García', 'Freddy Choque'],
+  padres: ['Freddy Choque', 'Brunilda García'],
   fecha,
   salon: 'Nombre del salón',
   direccion: 'Dirección por confirmar',
