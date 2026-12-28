@@ -1,0 +1,36 @@
+---
+// Ramo de esquina dibujado en SVG (arte propio, nítido a cualquier tamaño de impresión).
+// Se dibuja para la esquina superior derecha; las demás se logran girándolo con CSS.
+interface Flor { x: number; y: number; r: number; tonos: [string, string, string] }
+const flores: Flor[] = [
+  { x: 150, y: 48, r: 34, tonos: ['#7fa9d6', '#3f74b5', '#1d3f7a'] },
+  { x: 102, y: 26, r: 22, tonos: ['#c3dbf2', '#8db8e0', '#4c82bd'] },
+  { x: 176, y: 100, r: 23, tonos: ['#c3dbf2', '#8db8e0', '#4c82bd'] },
+];
+const petalos = (f: Flor) =>
+  [1, 0.72, 0.45].flatMap((escala, capa) =>
+    Array.from({ length: 7 }, (_, i) => ({
+      giro: i * (360 / 7) + capa * 26,
+      cx: f.x, cy: f.y - f.r * escala * 0.58, rx: f.r * escala * 0.4, ry: f.r * escala * 0.56, color: f.tonos[capa],
+    })),
+  );
+const hojas = [[96, 40, 200], [72, 22, 188], [128, 82, 225], [150, 100, 250], [168, 134, 262], [120, 58, 215], [188, 140, 280], [66, 38, 170]];
+const espigas = [[70, 30, -100], [158, 128, 190]];
+---
+<svg class="flores" viewBox="0 0 200 200" aria-hidden="true">
+  {hojas.map(([x, y, giro], i) => (
+    <path transform={`translate(${x} ${y}) rotate(${giro})`} d="M0 0C10-10 30-9 44 0 30 7 10 8 0 0Z" fill={i % 2 ? '#8fb39a' : '#5c8a6c'} opacity=".85" />
+  ))}
+  {espigas.map(([x, y, giro]) => (
+    <g transform={`translate(${x} ${y}) rotate(${giro})`}>
+      <path d="M0 0V-52" stroke="#5c8a6c" stroke-width="1.5" />
+      {Array.from({ length: 9 }, (_, i) => <ellipse cx={i % 2 ? 3.5 : -3.5} cy={-16 - i * 4.4} rx="4" ry="3.2" fill={i % 3 ? '#6f8fd8' : '#9db4ea'} />)}
+    </g>
+  ))}
+  {flores.map((f) => (
+    <g>
+      {petalos(f).map((p) => <ellipse cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} fill={p.color} opacity=".82" stroke="#fff" stroke-opacity=".35" stroke-width=".6" transform={`rotate(${p.giro} ${f.x} ${f.y})`} />)}
+      <circle cx={f.x} cy={f.y} r={f.r * 0.13} fill="#e8c874" />
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,232 @@
+---
+// Set para imprimir en hojas A4. `npm run pdf` lo convierte en public/invitaciones.pdf.
+import Flores from '../components/Flores.astro';
+import Voluta from '../components/Voluta.astro';
+import { celebracion as c, DIAS, MESES, type Icono } from '../data/celebracion';
+import { url } from '../lib/url';
+
+const f = c.fecha;
+const mes = f ? MESES[f.mes - 1] : 'Mes';
+const anio = f?.anio ?? 'Año';
+const dia = f ? String(f.dia).padStart(2, '0') : '__';
+const hora = f?.hora ?? '__:__';
+const diaSemana = f ? DIAS[new Date(f.anio, f.mes - 1, f.dia).getDay()] : 'Día';
+const vaciosAntes = f ? (new Date(f.anio, f.mes - 1, 1).getDay() + 6) % 7 : 0; // la semana parte el lunes
+const diasDelMes = f ? new Date(f.anio, f.mes, 0).getDate() : 31;
+const casillas = [...Array(vaciosAntes).fill(0), ...Array.from({ length: diasDelMes }, (_, i) => i + 1)] as number[];
+const veces = (n: number) => Array.from({ length: n });
+
+const iconos: Record<Icono, string> = {
+  torta: 'M3 22h18M4 22v-8h16v8M4 17c2 2 4 2 5.300 0 2 2 4 2 5.400 0 2 2 4 2 5.300 0M8 14V9M12 14V9M16 14V9M8 6v.1M12 6v.1M16 6v.1',
+  copas: 'M4 3h7l-1 7a2.500 2.500 0 0 1-5 0zM7.500 13v8M5 21h5M14 3h7l-1 7a2.500 2.500 0 0 1-5 0zM17.500 13v8M15 21h5',
+  musica: 'M8 18V5l12-3v13M8 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3M20 15a3 3 0 1 1-3-3 3 3 0 0 1 3 3',
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{`Invitaciones para imprimir · ${c.titulo} · ${c.nombre} ${c.apellidos}`}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Quicksand:wght@500;700&display=swap" />
+  </head>
+  <body>
+    <section class="hoja">
+      <p class="guia">1 · Invitación dorada: 4 por hoja, papel fotográfico o cartulina de 200 g o más</p>
+      <div class="tarjetas">
+        {veces(4).map(() => (
+          <article class="tarjeta dorada">
+            <Voluta /><Voluta />
+            <p class="frase">“{c.frase}”</p>
+            <p class="cursiva">{c.titulo}</p>
+            <h1>{c.nombre}</h1>
+            <p class="apellidos">{c.apellidos}</p>
+            <p>Con la bendición de Dios y de mis padres:</p>
+            <p class="cursiva padres"><span>Sra. {c.padres[0]}</span><span>Sr. {c.padres[1]}</span></p>
+            <p>Quiero compartir con ustedes la alegría de este día</p>
+            <div class="cuando">
+              <p>{diaSemana}<b>{dia}</b>{mes} · Hrs. {hora}</p>
+              <p>Salón<b>“{c.salon}”</b>{c.direccion}</p>
+            </div>
+            <ul class="padrinos">
+              {c.padrinos.map((p) => <li><b>Padrinos de {p.de}:</b>{p.nombres.map((n) => <span>{n}</span>)}</li>)}
+            </ul>
+            <p class="lugar">{c.ciudad}, {mes} {anio}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="hoja">
+      <p class="guia">2 · Invitación con flores: 4 por hoja, papel de 200 g o más</p>
+      <div class="tarjetas">
+        {veces(4).map(() => (
+          <article class="tarjeta floral">
+            <Flores />
+            <h1>{c.nombre}<span>{c.titulo}</span></h1>
+            <p class="fecha"><b>{dia}</b><span>{mes}<br />{anio}</span></p>
+            <p class="mensaje">{c.mensaje}</p>
+            <p class="de-padres">Mis padres: {c.padres[0]} y {c.padres[1]}</p>
+            <ul class="dias">
+              {c.programa.map((a) => <li><svg viewBox="0 0 24 24"><path d={iconos[a.icono]} /></svg>{a.texto}</li>)}
+            </ul>
+            <p class="cierre">Agradecemos su gentil asistencia<br />{c.ciudad} · {anio}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="hoja">
+      <p class="guia">3 · Recepción y pase de entrada: 4 por hoja, papel de 200 g o más</p>
+      <div class="tarjetas">
+        {veces(4).map(() => (
+          <article class="tarjeta recepcion">
+            <Flores /><Flores />
+            <h2>Recepción<br />Social</h2>
+            <p class="mensaje">{c.recepcion}</p>
+            <p class="salon">{c.salon}</p>
+            <img src={url('img/qr-pagina.svg')} alt="QR de la página" />
+            <p class="escanea">Escanea para más información</p>
+            <p class="pase"><span>Pase de entrada</span><span>N° de mesa</span><i></i></p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="hoja">
+      <p class="guia">4 · Etiquetas con el nombre del invitado y sellos: papel adhesivo</p>
+      <div class="etiquetas">
+        {veces(8).map(() => (
+          <article class="etiqueta">
+            <Flores /><Flores />
+            <p>Señor(a):</p><hr /><p class="presente">Presente</p>
+          </article>
+        ))}
+      </div>
+      <div class="sellos">
+        {veces(10).map(() => <div class="sello"><span>{c.iniciales[0]}</span><i></i><span>{c.iniciales[1]}</span></div>)}
+      </div>
+    </section>
+
+    <section class="hoja">
+      <p class="guia">5 · Calendario para colgar: 8 por hoja, papel de 200 g o más</p>
+      <div class="calendarios">
+        {veces(8).map(() => (
+          <article class="calendario">
+            <Flores />
+            <h3>{mes} {anio}</h3>
+            <div class="mes">
+              {['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((d) => <b>{d}</b>)}
+              {casillas.map((n) => (
+                <span>
+                  {n === f?.dia && <svg viewBox="0 0 24 22"><path d="M12 21C-6 9 5-3 12 5c7-8 18 4 0 16Z" /></svg>}
+                  {n || ''}
+                </span>
+              ))}
+            </div>
+            <p>{c.nombre} · {c.titulo}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="hoja">
+      <p class="guia">6 · Sobre: corta por la línea continua, dobla por la punteada y pega la pestaña derecha</p>
+      <svg class="sobre" viewBox="0 0 210 297">
+        <path class="corte" d="M20 97V37L162 9V97L196 101V195L162 199V287H20Z" />
+        <path class="doblez" d="M20 97H162V199H20M162 97V199" />
+      </svg>
+    </section>
+
+    {c.muestra && <p class="muestra">MUESTRA · faltan datos por confirmar</p>}
+  </body>
+</html>
+
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root { --tinta: #1d3f7a; --verde: #3f6b4f; --oro: #a9803a; color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; color: var(--tinta); font: 500 8.5pt/1.35 Quicksand, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  ul { list-style: none; }
+  .hoja { position: relative; width: 210mm; height: 297mm; padding: 12mm 10mm 0; overflow: hidden; break-after: page; margin: 0 auto; }
+  .hoja:last-of-type { break-after: auto; }
+  .guia { position: absolute; top: 5mm; left: 10mm; color: #777; font-size: 7.5pt; }
+  /* fixed se repite en todas las hojas al imprimir */
+  .muestra { position: fixed; top: 5mm; right: 10mm; color: #b3261e; font-weight: 700; font-size: 7.5pt; }
+
+  .tarjetas, .etiquetas, .calendarios { display: grid; grid-template-columns: repeat(2, 95mm); }
+  .tarjeta, .etiqueta, .calendario { position: relative; overflow: hidden; border: 0.2mm dashed #bbb; background: #fdfcf9; text-align: center; }
+  :global(.flores) { position: absolute; top: -2mm; right: -2mm; width: 40mm; }
+
+  /* Los adornos vienen de otros componentes: Astro no les aplica estos estilos sin :global */
+  .tarjeta { height: 135mm; padding: 13mm 8mm 7mm; display: flex; flex-direction: column; align-items: center; }
+  h1, .salon, h3, .calendario p, .etiqueta p { font-family: 'Great Vibes', cursive; font-weight: 400; color: var(--verde); }
+  h1 { align-self: flex-start; display: grid; text-align: left; font-size: 30pt; line-height: 1; }
+  h1 span { font-size: 21pt; padding-left: 6mm; }
+  .floral { font-size: 9.5pt; }
+  .floral .fecha { margin: 8mm 0 7mm; }
+  .de-padres { margin-top: 2mm; font-weight: 700; }
+  .fecha { display: flex; align-items: center; gap: 4mm; margin: 5mm 0 4mm; text-align: left; text-transform: uppercase; line-height: 1.2; }
+  .fecha b { font-size: 20pt; padding: 1.5mm 4mm; border-inline: 0.3mm solid var(--verde); }
+  .dias { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2mm; width: 100%; margin: auto 0; }
+  .dias li { display: grid; justify-items: center; gap: 1mm; align-content: start; }
+  .dias svg { width: 8mm; height: 8mm; margin-top: 1mm; fill: none; stroke: currentColor; stroke-width: 1.1; }
+  .cierre { width: 100%; border-top: 0.3mm solid var(--verde); padding-top: 2.5mm; }
+
+  .dorada { padding: 6mm 6mm 4mm; color: #fff; border: 0.2mm dashed #6d4c14; font: 700 8pt/1.35 'Playfair Display', serif; background: linear-gradient(135deg, #8a6115, #a97b22 30%, #7a540f 52%, #a47620 78%, #805a12); }
+  .dorada :global(.voluta) { position: absolute; top: 2mm; right: 2mm; width: 19mm; }
+  .dorada :global(.voluta + .voluta) { inset: auto auto 2mm 2mm; rotate: 180deg; }
+  .frase { align-self: flex-start; width: 60mm; font-size: 7.5pt; font-style: italic; margin-bottom: 3mm; }
+  .cursiva, .dorada h1, .apellidos { font-family: 'Great Vibes', cursive; font-weight: 400; color: #fff; }
+  .cursiva { font-size: 17pt; line-height: 1.15; }
+  .dorada h1 { display: block; align-self: center; font-size: 36pt; line-height: 0.95; }
+  .apellidos { font-size: 18pt; line-height: 1.1; margin-bottom: 1.5mm; }
+  .padres { width: 100%; display: grid; margin: 1mm 0 2mm; }
+  .padres span:first-child { text-align: left; }
+  .padres span:last-child { text-align: right; }
+  .cuando { width: 100%; display: grid; grid-template-columns: 1fr 1fr; margin: 2.5mm 0 3.5mm; border-top: 0.4mm solid; padding-top: 2.5mm; text-transform: uppercase; }
+  .cuando p + p { border-left: 0.3mm solid; }
+  .cuando b { display: block; font-size: 12pt; line-height: 1.3; text-transform: none; }
+  .padrinos { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin-bottom: auto; }
+  .padrinos b { display: block; text-transform: uppercase; font-style: italic; }
+  .padrinos span { display: block; }
+  .lugar { text-transform: uppercase; }
+
+  .recepcion :global(.flores) + :global(.flores) { inset: auto auto -2mm -2mm; rotate: 180deg; width: 32mm; }
+  h2 { align-self: flex-start; text-align: left; font: 400 19pt/1.15 'Playfair Display', serif; text-transform: uppercase; color: var(--verde); }
+  .recepcion .mensaje { margin-top: 9mm; padding-inline: 6mm; font-size: 9.5pt; }
+  .salon { font-size: 21pt; line-height: 1.3; }
+  .recepcion img { width: 34mm; height: 34mm; margin-top: 3mm; }
+  .escanea { margin: 1.5mm 0 auto; }
+  .pase { position: relative; align-self: flex-end; display: flex; align-items: center; gap: 3mm; font-weight: 700; }
+  .pase i { width: 13mm; height: 13mm; border: 0.3mm solid var(--verde); border-radius: 50%; }
+
+  .etiqueta { height: 32mm; padding: 5mm 18mm; border-color: var(--oro); }
+  .etiqueta :global(.flores) { width: 21mm; top: -1mm; right: -1mm; }
+  .etiqueta :global(.flores) + :global(.flores) { inset: auto auto -1mm -1mm; rotate: 180deg; }
+  .etiqueta p { color: var(--oro); font-size: 14pt; line-height: 1; text-align: left; }
+  .etiqueta hr { border: 0; border-bottom: 0.4mm dotted var(--oro); margin: 8mm 0 1.5mm; }
+  .etiqueta .presente { text-align: right; }
+  .sellos { display: grid; grid-template-columns: repeat(5, 35mm); justify-content: center; gap: 5mm 2.5mm; margin-top: 10mm; }
+  .sello { height: 35mm; border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 2mm; color: #6d4c14; font: 400 20pt/1 'Playfair Display', serif; background: radial-gradient(circle at 35% 30%, #f3dca6, #cfa254 60%, #a9803a); border: 1.2mm double #8a6427; }
+  .sello i { width: 0.3mm; height: 15mm; background: currentColor; }
+
+  .calendario { height: 66mm; padding: 5mm 6mm; }
+  .calendario :global(.flores) { inset: auto -2mm -2mm auto; rotate: 90deg; width: 27mm; }
+  h3 { font-size: 19pt; line-height: 1; }
+  .mes { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 2mm; font-size: 8pt; line-height: 6mm; }
+  .mes b { color: var(--verde); font-size: 6.5pt; text-transform: uppercase; }
+  .mes span { position: relative; font-weight: 700; }
+  .mes svg { position: absolute; inset: 0; margin: auto; height: 6.4mm; fill: none; stroke: var(--verde); stroke-width: 1.4; }
+  .calendario p { position: absolute; left: 6mm; bottom: 3mm; font-size: 14pt; line-height: 1; }
+
+  .sobre { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .corte { fill: #c4d8d5; stroke: #55716d; stroke-width: 0.3; }
+  .doblez { fill: none; stroke: #55716d; stroke-width: 0.3; stroke-dasharray: 2 1.5; }
+
+  @media screen { body { background: #ddd; } .hoja { background: #fff; margin-block: 6mm; } }
+</style>

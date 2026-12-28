@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { url } from '../lib/url';
+import { celebracion as datos } from '../data/celebracion';
 
 // ── Contenido: esto es lo que se cambia ─────────────────────────────────────
 // `foto` es el nombre del archivo en public/img (ej. 'grupo-1.jpg').
@@ -8,8 +9,9 @@ import { url } from '../lib/url';
 interface Tarjeta { nombre: string; texto: string; foto?: string }
 interface Lista { titulo: string; tono: string; nombres: string[]; foto?: string }
 
-const familia = 'Familia Choque García';
-const celebracion = 'Nuestra Celebración';
+// Nombre, título y padres se cambian en src/data/celebracion.ts
+const familia = `${datos.nombre} ${datos.apellidos}`;
+const celebracion = datos.titulo;
 const fotoPortada: string | undefined = undefined;
 const fotoBloques: string | undefined = undefined;
 
@@ -47,7 +49,7 @@ const franjas = tonosGrupos.map((tono, i) => ({ tono, tarjetas: grupos.slice(i *
   <main>
     <header class="portada">
       {fotoPortada ? <img src={url(`img/${fotoPortada}`)} alt={familia} /> : <span class="aviso">Tu foto de portada</span>}
-      <h1>{familia}</h1>
+      <h1>{familia}<small>Con sus padres, {datos.padres[0]} y {datos.padres[1]}</small></h1>
       <p>{celebracion}</p>
     </header>
 
@@ -106,6 +108,18 @@ const franjas = tonosGrupos.map((tono, i) => ({ tono, tarjetas: grupos.slice(i *
       </div>
       <ul>{bloques.map((b) => <li>{b}</li>)}</ul>
     </section>
+
+    <section class="descarga azul">
+      <div>
+        <h2>Invitaciones para imprimir</h2>
+        <p>Invitación dorada, invitación con flores, tarjeta de recepción, etiquetas, sellos, calendario y sobre, en un solo PDF.</p>
+        <a href={url('invitaciones.pdf')} download="invitaciones.pdf">Descargar PDF</a>
+      </div>
+      <figure>
+        <img src={url('img/qr-pdf.svg')} alt="Código QR para descargar el PDF de las invitaciones" />
+        <figcaption>Escanéalo para bajarlo en tu celular</figcaption>
+      </figure>
+    </section>
   </main>
 </Layout>
 
@@ -139,6 +153,7 @@ const franjas = tonosGrupos.map((tono, i) => ({ tono, tarjetas: grupos.slice(i *
   .portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .portada h1, .portada p { position: absolute; margin: 0; font-family: var(--elegante); font-weight: 400; line-height: 1.1; }
   .portada h1 { top: 14%; inset-inline: 4%; text-align: center; font-size: clamp(2.3rem, 8.5vw, 6rem); }
+  .portada small { display: block; margin-top: 0.4em; font: 400 clamp(0.85rem, 1.8vw, 1.3rem)/1.3 Georgia, 'Times New Roman', serif; }
   .portada p { right: 5%; bottom: 9%; font-size: clamp(1.7rem, 6vw, 4.2rem); }
   .aviso { position: absolute; inset: 0; display: grid; place-content: center; font-size: 0.9rem; }
 
@@ -190,6 +205,15 @@ const franjas = tonosGrupos.map((tono, i) => ({ tono, tarjetas: grupos.slice(i *
     padding: clamp(0.7rem, 2vw, 1.4rem) 0.5rem;
     font: 400 clamp(0.85rem, 1.6vw, 1.15rem)/1.3 Georgia, 'Times New Roman', serif;
   }
+
+  .descarga { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2rem 4rem; padding: clamp(2rem, 5vw, 4rem) 6%; text-align: center; }
+  .descarga > div { display: grid; justify-items: center; gap: 1.1rem; max-width: 30rem; }
+  .descarga h2 { font-family: var(--elegante); font-size: clamp(2rem, 5.5vw, 4rem); line-height: 1.05; }
+  .descarga a { background: var(--crema); color: var(--azul); padding: 0.9rem 2rem; border-radius: 0.4rem; font-weight: 700; text-decoration: none; }
+  .descarga a:hover { background: #fff; }
+  .descarga a:focus-visible { outline: 3px solid var(--celeste); outline-offset: 3px; }
+  .descarga figure { margin: 0; display: grid; justify-items: center; gap: 0.7rem; font-size: 0.9rem; }
+  .descarga img { width: 11rem; height: 11rem; }
 
   /* En pantallas anchas, "varios" va 4 arriba y 5 abajo; en celular, 3 por fila */
   @media (min-width: 48rem) {
