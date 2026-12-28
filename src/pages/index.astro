@@ -16,7 +16,15 @@ const fotoPortada: string | undefined = undefined;
 const fotoBloques: string | undefined = undefined;
 
 const padrinos = 'Agradecemos al señor Nombre Apellido y señora Nombre Apellido.';
-const grupos: Tarjeta[] = Array.from({ length: 18 }, (_, i) => ({ nombre: `Grupo ${i + 1}`, texto: padrinos }));
+const gruposConfirmados: Tarjeta[] = [
+  { nombre: 'Maroyu', texto: 'Agradecemos a Katherine Choque y Gustavo.', foto: 'grupo-maroyu.jpg' },
+  { nombre: 'Enlace de Cochabamba', texto: 'Agradecemos a Luis De La Barra y Sonia Ezequiel.', foto: 'grupo-enlace.jpg' },
+  { nombre: 'Grupo Sorpresa', texto: 'Agradecemos a Reynaldo Sánchez y Noelia Ramos.', foto: 'grupo-sorpresa.jpg' },
+  { nombre: 'Real Dolor', texto: 'Agradecemos a Carmelo Choque y Antonia García.', foto: 'grupo-real-dolor.jpg' },
+  { nombre: 'Los Kuates', texto: 'Agradecemos a Marco García y Vera Urrelo.' },
+];
+// Los que faltan se muestran como espacios marcados hasta completar los 18
+const grupos: Tarjeta[] = Array.from({ length: 18 }, (_, i) => gruposConfirmados[i] ?? { nombre: `Grupo ${i + 1}`, texto: padrinos });
 
 const equipo: Tarjeta[] = [
   { nombre: 'Sonido', texto: 'Equipo de sonido, por el señor Nombre Apellido y señora.' },
