@@ -16,6 +16,7 @@ const { title = 'Familia-Choque-Garcia', description = 'Página de Familia-Choqu
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body>
     <slot />
