@@ -1,0 +1,56 @@
+---
+// Adornos de graduación dibujados en SVG (arte propio, nítido a cualquier tamaño de impresión).
+interface Props { tipo: 'birrete' | 'cuaderno' }
+const { tipo } = Astro.props;
+const anillos = [0, 1, 2, 3, 4, 5];
+---
+<svg class={`adorno ${tipo}`} viewBox="0 0 120 100" aria-hidden="true">
+  {tipo === 'birrete' ? (
+    <g>
+      <!-- Diploma con su cinta, detrás del birrete -->
+      <g transform="rotate(-18 52 80)">
+        <rect x="14" y="71" width="74" height="18" rx="4" fill="#fbf3dc" stroke="#c9a24a" stroke-width="1.500" />
+        <ellipse cx="88" cy="80" rx="4.500" ry="9" fill="#f0dfb0" stroke="#c9a24a" stroke-width="1.500" />
+        <path d="M88 76c2 1 2 7 0 8" fill="none" stroke="#c9a24a" stroke-width="1.200" />
+        <rect x="42" y="70" width="8" height="20" fill="#3f74b5" />
+        <path d="M46 88l-7 12 6-2 3 4 2-14Z" fill="#2b5796" />
+      </g>
+      <path d="M32 46v20c0 11 56 11 56 0V46L60 60Z" fill="#1d3f7a" />
+      <path d="M6 36 60 58l54-22v5L60 63 6 41Z" fill="#16305e" />
+      <path d="M60 14l54 22-54 22L6 36Z" fill="#3f74b5" />
+      <path d="M60 14l54 22-8 3.200L52 17.300Z" fill="#7fa9d6" />
+      <path d="M60 36c16 1 34 3 39 9v20" fill="none" stroke="#d9a93a" stroke-width="2.200" stroke-linecap="round" />
+      <ellipse cx="60" cy="36" rx="4.500" ry="2.600" fill="#d9a93a" />
+      <circle cx="99" cy="66" r="3.200" fill="#b98a22" />
+      <path d="M96 68h6l3 17H93Z" fill="#d9a93a" />
+      <path d="M97.500 71l-1 13M101 71l1 13" stroke="#b98a22" stroke-width="1" />
+    </g>
+  ) : (
+    <g>
+      <!-- Lápiz apoyado detrás del cuaderno -->
+      <g transform="rotate(24 92 40)">
+        <rect x="87" y="14" width="10" height="50" fill="#e3b647" />
+        <rect x="90.500" y="14" width="3" height="50" fill="#f3d27c" />
+        <rect x="87" y="8" width="10" height="7" rx="2" fill="#d98a8a" />
+        <path d="M87 64h10l-5 12Z" fill="#fbe6c2" />
+        <path d="M90.200 71.500h3.600L92 76Z" fill="#333" />
+      </g>
+      <g transform="rotate(-7 52 40)">
+        <rect x="31" y="5" width="50" height="64" rx="3" fill="#fff" stroke="#9db7d8" stroke-width="1" />
+        <rect x="28" y="4" width="50" height="64" rx="3" fill="#3f74b5" />
+        <rect x="28" y="4" width="9" height="64" rx="3" fill="#2b5796" />
+        <rect x="43" y="18" width="29" height="24" rx="2" fill="#fdf8ea" />
+        <text x="57.500" y="37" text-anchor="middle" font-family="'Playfair Display', serif" font-size="19" fill="#1d3f7a">18</text>
+        <path d="M45 51h25M45 57h17" stroke="#c3dbf2" stroke-width="1.800" stroke-linecap="round" />
+        {anillos.map((n) => <path d={`M33 ${11 + n * 10}h-7a2.500 2.500 0 0 0 0 4h4`} fill="none" stroke="#d9a93a" stroke-width="1.800" stroke-linecap="round" />)}
+      </g>
+      <!-- Libros -->
+      <path d="M14 68h88v13H14a6.500 6.500 0 0 1 0-13Z" fill="#d9a93a" />
+      <path d="M16 70.500h86v8H16a4 4 0 0 1 0-8Z" fill="#fffaf0" />
+      <path d="M22 73.200h80M22 76h80" stroke="#e6d8b4" stroke-width="0.800" />
+      <path d="M108 82H16v14h92a7 7 0 0 0 0-14Z" fill="#1d3f7a" />
+      <path d="M106 84.500H16v9h90a4.500 4.500 0 0 0 0-9Z" fill="#fffaf0" />
+      <path d="M16 87.500h84M16 90.500h84" stroke="#d5dfeb" stroke-width="0.800" />
+    </g>
+  )}
+</svg>

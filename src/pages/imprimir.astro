@@ -1,6 +1,6 @@
 ---
 // Set para imprimir en hojas A4. `npm run pdf` lo convierte en public/invitaciones.pdf.
-import Flores from '../components/Flores.astro';
+import Graduacion from '../components/Graduacion.astro';
 import Voluta from '../components/Voluta.astro';
 import { celebracion as c, DIAS, MESES, type Icono } from '../data/celebracion';
 import { url } from '../lib/url';
@@ -58,11 +58,11 @@ const iconos: Record<Icono, string> = {
     </section>
 
     <section class="hoja">
-      <p class="guia">2 · Invitación con flores: 4 por hoja, papel de 200 g o más</p>
+      <p class="guia">2 · Invitación de graduación: 4 por hoja, papel de 200 g o más</p>
       <div class="tarjetas">
         {veces(4).map(() => (
-          <article class="tarjeta floral">
-            <Flores />
+          <article class="tarjeta graduacion">
+            <Graduacion tipo="birrete" />
             <h1>{c.nombre}<span>{c.titulo}</span></h1>
             <ul class="fechas">
               {c.eventos.map((e) => <li><b>{e.dia}</b><span>{e.nombre}<small>{diaSemana(e.dia)} {e.dia} de {mes} de {c.anio}, {e.hora} hrs.</small></span></li>)}
@@ -83,7 +83,7 @@ const iconos: Record<Icono, string> = {
       <div class="tarjetas">
         {veces(4).map(() => (
           <article class="tarjeta recepcion">
-            <Flores /><Flores />
+            <Graduacion tipo="birrete" /><Graduacion tipo="cuaderno" />
             <h2>Recepción<br />Social</h2>
             <p class="mensaje">{c.recepcion}</p>
             <p class="salon">{c.salon}</p>
@@ -100,7 +100,7 @@ const iconos: Record<Icono, string> = {
       <div class="etiquetas">
         {veces(8).map(() => (
           <article class="etiqueta">
-            <Flores /><Flores />
+            <Graduacion tipo="birrete" /><Graduacion tipo="cuaderno" />
             <p>Señor(a):</p><hr /><p class="presente">Presente</p>
           </article>
         ))}
@@ -115,7 +115,7 @@ const iconos: Record<Icono, string> = {
       <div class="calendarios">
         {veces(8).map(() => (
           <article class="calendario">
-            <Flores />
+            <Graduacion tipo="birrete" />
             <h3>{mes} {c.anio}</h3>
             <div class="mes">
               {['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((d) => <b>{d}</b>)}
@@ -158,14 +158,14 @@ const iconos: Record<Icono, string> = {
 
   .tarjetas, .etiquetas, .calendarios { display: grid; grid-template-columns: repeat(2, 95mm); }
   .tarjeta, .etiqueta, .calendario { position: relative; overflow: hidden; border: 0.2mm dashed #bbb; background: #fdfcf9; text-align: center; }
-  :global(.flores) { position: absolute; top: -2mm; right: -2mm; width: 40mm; }
+  :global(.adorno) { position: absolute; top: 3.5mm; right: 6mm; width: 21mm; }
 
   /* Los adornos vienen de otros componentes: Astro no les aplica estos estilos sin :global */
   .tarjeta { height: 135mm; padding: 13mm 8mm 7mm; display: flex; flex-direction: column; align-items: center; }
   h1, .salon, h3, .calendario p, .etiqueta p { font-family: 'Great Vibes', cursive; font-weight: 400; color: var(--verde); }
   h1 { align-self: flex-start; display: grid; text-align: left; font-size: 30pt; line-height: 1; }
   h1 span { font-size: 21pt; padding-left: 6mm; }
-  .floral { font-size: 9.5pt; }
+  .graduacion { font-size: 9.5pt; }
   .de-padres { margin-top: 2mm; font-weight: 700; }
   .fechas { width: 100%; display: grid; gap: 3mm; margin: 6mm 0 5mm; text-align: left; line-height: 1.25; }
   .fechas li { display: flex; align-items: center; gap: 4mm; font-weight: 700; }
@@ -199,7 +199,8 @@ const iconos: Record<Icono, string> = {
   .donde b { font-size: 11pt; }
   .lugar { text-transform: uppercase; }
 
-  .recepcion :global(.flores) + :global(.flores) { inset: auto auto -2mm -2mm; rotate: 180deg; width: 32mm; }
+  .recepcion :global(.birrete) { top: 6mm; right: 6mm; width: 34mm; }
+  .recepcion :global(.cuaderno) { inset: auto auto 4mm 5mm; width: 25mm; }
   h2 { align-self: flex-start; text-align: left; font: 400 19pt/1.15 'Playfair Display', serif; text-transform: uppercase; color: var(--verde); }
   .recepcion .mensaje { margin-top: 12mm; padding-inline: 6mm; font-size: 9.5pt; }
   .salon { font-size: 21pt; line-height: 1.3; }
@@ -207,8 +208,8 @@ const iconos: Record<Icono, string> = {
   .escanea { margin-top: 1.5mm; }
 
   .etiqueta { height: 32mm; padding: 5mm 18mm; border-color: var(--oro); }
-  .etiqueta :global(.flores) { width: 21mm; top: -1mm; right: -1mm; }
-  .etiqueta :global(.flores) + :global(.flores) { inset: auto auto -1mm -1mm; rotate: 180deg; }
+  .etiqueta :global(.adorno) { width: 15mm; top: 2mm; right: 2mm; }
+  .etiqueta :global(.cuaderno) { inset: auto auto 2mm 2mm; }
   .etiqueta p { color: var(--oro); font-size: 14pt; line-height: 1; text-align: left; }
   .etiqueta hr { border: 0; border-bottom: 0.4mm dotted var(--oro); margin: 8mm 0 1.5mm; }
   .etiqueta .presente { text-align: right; }
@@ -217,7 +218,7 @@ const iconos: Record<Icono, string> = {
   .sello i { width: 0.3mm; height: 15mm; background: currentColor; }
 
   .calendario { height: 66mm; padding: 5mm 6mm; }
-  .calendario :global(.flores) { inset: auto -2mm -2mm auto; rotate: 90deg; width: 27mm; }
+  .calendario :global(.adorno) { inset: auto 4mm 2mm auto; width: 19mm; }
   h3 { font-size: 19pt; line-height: 1; }
   .mes { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 2mm; font-size: 8pt; line-height: 6mm; }
   .mes b { color: var(--verde); font-size: 6.5pt; text-transform: uppercase; }
