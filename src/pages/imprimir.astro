@@ -32,10 +32,10 @@ const iconos: Record<Icono, string> = {
   </head>
   <body>
     <section class="hoja">
-      <p class="guia">1 · Invitación dorada: 4 por hoja, papel fotográfico o cartulina de 200 g o más</p>
+      <p class="guia">1 · Invitación azul: 4 por hoja, papel fotográfico o cartulina de 200 g o más</p>
       <div class="tarjetas">
         {veces(4).map(() => (
-          <article class="tarjeta dorada">
+          <article class="tarjeta azul">
             <Voluta /><Voluta />
             <p class="frase">“{c.frase}”</p>
             <p class="cursiva">{c.titulo}</p>
@@ -176,13 +176,13 @@ const iconos: Record<Icono, string> = {
   .dias svg { width: 8mm; height: 8mm; margin-top: 1mm; fill: none; stroke: currentColor; stroke-width: 1.1; }
   .cierre { width: 100%; border-top: 0.3mm solid var(--verde); padding-top: 2.5mm; }
 
-  .dorada { padding: 5mm 6mm 4mm; color: #fff; border: 0.2mm dashed #6d4c14; font: 700 8pt/1.35 'Playfair Display', serif; background: linear-gradient(135deg, #8a6115, #a97b22 30%, #7a540f 52%, #a47620 78%, #805a12); }
-  .dorada :global(.voluta) { position: absolute; top: 2mm; right: 2mm; width: 19mm; }
-  .dorada :global(.voluta + .voluta) { inset: auto auto 2mm 2mm; rotate: 180deg; }
+  .azul { padding: 5mm 6mm 4mm; color: #fff; border: 0.2mm dashed #c9c9ff; font: 700 8pt/1.35 'Playfair Display', serif; background: #4040fb; }
+  .azul :global(.voluta) { position: absolute; top: 2mm; right: 2mm; width: 19mm; }
+  .azul :global(.voluta + .voluta) { inset: auto auto 2mm 2mm; rotate: 180deg; }
   .frase { align-self: flex-start; width: 60mm; font-size: 7.5pt; font-style: italic; margin-bottom: 1.5mm; }
-  .cursiva, .dorada h1, .apellidos { font-family: 'Great Vibes', cursive; font-weight: 400; color: #fff; }
+  .cursiva, .azul h1, .apellidos { font-family: 'Great Vibes', cursive; font-weight: 400; color: #fff; }
   .cursiva { font-size: 16pt; line-height: 1.05; }
-  .dorada h1 { display: block; align-self: center; font-size: 33pt; line-height: 0.9; }
+  .azul h1 { display: block; align-self: center; font-size: 33pt; line-height: 0.9; }
   .apellidos { font-size: 18pt; line-height: 1.1; margin-bottom: 1.5mm; }
   .padres { width: 100%; display: grid; margin: 0.5mm 0 1mm; }
   .padres span:first-child { text-align: left; }
