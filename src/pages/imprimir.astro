@@ -146,7 +146,7 @@ const iconos: Record<Icono, string> = {
 
 <style>
   @page { size: A4 portrait; margin: 0; }
-  :root { --tinta: #1d3f7a; --verde: #3f6b4f; --oro: #a9803a; color-scheme: light; }
+  :root { --celeste: #0cb7f2; --tinta: #06213f; color-scheme: light; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #fff; color: var(--tinta); font: 500 8.5pt/1.35 Quicksand, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   ul { list-style: none; }
@@ -157,24 +157,24 @@ const iconos: Record<Icono, string> = {
   .muestra { position: fixed; top: 5mm; right: 10mm; color: #b3261e; font-weight: 700; font-size: 7.5pt; }
 
   .tarjetas, .etiquetas, .calendarios { display: grid; grid-template-columns: repeat(2, 95mm); }
-  .tarjeta, .etiqueta, .calendario { position: relative; overflow: hidden; border: 0.2mm dashed #bbb; background: #fdfcf9; text-align: center; }
+  .tarjeta, .etiqueta, .calendario { position: relative; overflow: hidden; border: 0.2mm dashed #fff; background: var(--celeste); text-align: center; }
   :global(.adorno) { position: absolute; top: 3.5mm; right: 6mm; width: 21mm; }
 
   /* Los adornos vienen de otros componentes: Astro no les aplica estos estilos sin :global */
   .tarjeta { height: 135mm; padding: 13mm 8mm 7mm; display: flex; flex-direction: column; align-items: center; }
-  h1, .salon, h3, .calendario p, .etiqueta p { font-family: 'Great Vibes', cursive; font-weight: 400; color: var(--verde); }
+  h1, .salon, h3, .calendario p, .etiqueta p { font-family: 'Great Vibes', cursive; font-weight: 400; color: var(--tinta); }
   h1 { align-self: flex-start; display: grid; text-align: left; font-size: 30pt; line-height: 1; }
   h1 span { font-size: 21pt; padding-left: 6mm; }
   .graduacion { font-size: 9.5pt; }
   .de-padres { margin-top: 2mm; font-weight: 700; }
   .fechas { width: 100%; display: grid; gap: 3mm; margin: 6mm 0 5mm; text-align: left; line-height: 1.25; }
   .fechas li { display: flex; align-items: center; gap: 4mm; font-weight: 700; }
-  .fechas b { font-size: 20pt; padding: 1mm 3mm; border-inline: 0.3mm solid var(--verde); }
+  .fechas b { font-size: 20pt; padding: 1mm 3mm; border-inline: 0.3mm solid var(--tinta); }
   .fechas small { display: block; font-size: 8.5pt; font-weight: 500; }
   .dias { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2mm; width: 100%; margin: auto 0; }
   .dias li { display: grid; justify-items: center; gap: 1mm; align-content: start; }
   .dias svg { width: 8mm; height: 8mm; margin-top: 1mm; fill: none; stroke: currentColor; stroke-width: 1.1; }
-  .cierre { width: 100%; border-top: 0.3mm solid var(--verde); padding-top: 2.5mm; }
+  .cierre { width: 100%; border-top: 0.3mm solid var(--tinta); padding-top: 2.5mm; }
 
   .azul { padding: 5mm 6mm 4mm; color: #fff; border: 0.2mm dashed #c9c9ff; font: 700 8pt/1.35 'Playfair Display', serif; background: #4040fb; }
   .azul :global(.voluta) { position: absolute; top: 2mm; right: 2mm; width: 19mm; }
@@ -201,17 +201,17 @@ const iconos: Record<Icono, string> = {
 
   .recepcion :global(.birrete) { top: 6mm; right: 6mm; width: 34mm; }
   .recepcion :global(.cuaderno) { inset: auto auto 4mm 5mm; width: 25mm; }
-  h2 { align-self: flex-start; text-align: left; font: 400 19pt/1.15 'Playfair Display', serif; text-transform: uppercase; color: var(--verde); }
+  h2 { align-self: flex-start; text-align: left; font: 400 19pt/1.15 'Playfair Display', serif; text-transform: uppercase; color: var(--tinta); }
   .recepcion .mensaje { margin-top: 12mm; padding-inline: 6mm; font-size: 9.5pt; }
   .salon { font-size: 21pt; line-height: 1.3; }
-  .recepcion img { width: 34mm; height: 34mm; margin-top: 3mm; }
+  .recepcion img { width: 36mm; height: 36mm; margin-top: 3mm; padding: 1.5mm; background: #fff; border-radius: 1.5mm; }
   .escanea { margin-top: 1.5mm; }
 
-  .etiqueta { height: 32mm; padding: 5mm 18mm; border-color: var(--oro); }
+  .etiqueta { height: 32mm; padding: 5mm 18mm; }
   .etiqueta :global(.adorno) { width: 15mm; top: 2mm; right: 2mm; }
   .etiqueta :global(.cuaderno) { inset: auto auto 2mm 2mm; }
-  .etiqueta p { color: var(--oro); font-size: 14pt; line-height: 1; text-align: left; }
-  .etiqueta hr { border: 0; border-bottom: 0.4mm dotted var(--oro); margin: 8mm 0 1.5mm; }
+  .etiqueta p { color: var(--tinta); font-size: 14pt; line-height: 1; text-align: left; }
+  .etiqueta hr { border: 0; border-bottom: 0.4mm dotted var(--tinta); margin: 8mm 0 1.5mm; }
   .etiqueta .presente { text-align: right; }
   .sellos { display: grid; grid-template-columns: repeat(5, 35mm); justify-content: center; gap: 5mm 2.5mm; margin-top: 10mm; }
   .sello { height: 35mm; border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 2mm; color: #6d4c14; font: 400 20pt/1 'Playfair Display', serif; background: radial-gradient(circle at 35% 30%, #f3dca6, #cfa254 60%, #a9803a); border: 1.2mm double #8a6427; }
@@ -221,9 +221,9 @@ const iconos: Record<Icono, string> = {
   .calendario :global(.adorno) { inset: auto 4mm 2mm auto; width: 19mm; }
   h3 { font-size: 19pt; line-height: 1; }
   .mes { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 2mm; font-size: 8pt; line-height: 6mm; }
-  .mes b { color: var(--verde); font-size: 6.5pt; text-transform: uppercase; }
+  .mes b { color: var(--tinta); font-size: 6.5pt; text-transform: uppercase; }
   .mes span { position: relative; font-weight: 700; }
-  .mes svg { position: absolute; inset: 0; margin: auto; height: 6.4mm; fill: none; stroke: var(--verde); stroke-width: 1.4; }
+  .mes svg { position: absolute; inset: 0; margin: auto; height: 6.4mm; fill: none; stroke: var(--tinta); stroke-width: 1.4; }
   .calendario p { position: absolute; left: 6mm; bottom: 3mm; font-size: 14pt; line-height: 1; }
 
   .sobre { position: absolute; inset: 0; width: 100%; height: 100%; }
