@@ -193,6 +193,7 @@ const iconos: Record<Icono, string> = {
   .cuando p + p { border-left: 0.3mm solid; }
   .cuando b { display: block; font-size: 12pt; line-height: 1.3; text-transform: none; }
   .padrinos { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin-bottom: auto; }
+  .padrinos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .padrinos b { display: block; text-transform: uppercase; font-style: italic; }
   .padrinos span { display: block; }
   .lugar { text-transform: uppercase; }

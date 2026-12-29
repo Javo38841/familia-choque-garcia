@@ -1,0 +1,24 @@
+---
+// Ilustraciones simples para las listas que no tienen foto (sin marcas).
+interface Props { tipo: 'billetes' | 'botella'; color?: string }
+const { tipo, color = '#2f7d4f' } = Astro.props;
+---
+<svg class="dibujo" viewBox="0 0 120 120" aria-hidden="true">
+  {tipo === 'billetes' ? (
+    [-24, -8, 8, 24].map((giro) => (
+      <g transform={`rotate(${giro} 60 112)`}>
+        <rect x="42" y="16" width="36" height="78" rx="3" fill="#8fc79f" stroke="#2f6b45" stroke-width="2" />
+        <circle cx="60" cy="55" r="11" fill="#dff1e2" stroke="#2f6b45" stroke-width="2" />
+        <path d="M64 50c-2-3-8-2-8 1s8 3 8 6-6 4-8 1M60 45v20" fill="none" stroke="#2f6b45" stroke-width="2" stroke-linecap="round" />
+      </g>
+    ))
+  ) : (
+    <g>
+      <path d="M52 14h16v22c0 9 12 12 12 27v40c0 5-3 8-8 8H48c-5 0-8-3-8-8V63c0-15 12-18 12-27Z" fill={color} />
+      <rect x="50" y="7" width="20" height="9" rx="2" fill="#d9b451" />
+      <rect x="40" y="68" width="40" height="25" fill="#fdf6df" />
+      <path d="M46 80.500h28M50 74.500h20M50 86.500h20" stroke={color} stroke-width="2" />
+      <path d="M47 62c0-9 7-12 8-20" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" />
+    </g>
+  )}
+</svg>

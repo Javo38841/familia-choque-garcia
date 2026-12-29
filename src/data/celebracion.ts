@@ -17,6 +17,8 @@ export const celebracion = {
   titulo: 'Mis 18 Años',
   iniciales: ['Y', '18'],
   padres: ['Freddy Choque', 'Brunilda García'],
+  /** Mensaje de los padres en la portada de la página; debajo van sus nombres. */
+  dedicatoria: 'Querido Yoan: que Dios bendiga y guíe cada uno de tus pasos, que nunca te falten la salud y la alegría, y que cumplas todos tus sueños. Estamos muy orgullosos de ti. Con todo nuestro amor, tus padres,',
   fecha,
   salon: 'Paraíso',
   direccion: 'Coquimbo 4324, sector Santa Rosa',
@@ -33,7 +35,6 @@ export const celebracion = {
     { titulo: 'Padrinos de 18 Años', nombres: ['Sr. Freddy Choque Ch.', 'Sra. Yanet Mamani'] },
     { titulo: 'Padrinos de Graduación', nombres: ['Sr. Jaime Apala Vilca', 'Sra. Yohana Lutino Quispe'] },
     { titulo: 'Padrinos de Torta', nombres: ['Sr. César García Mamani', 'Sra. Marta Mamani C.'] },
-    { titulo: 'Decoración (mis padres)', nombres: ['Sr. Freddy Choque', 'Sra. Brunilda García'] },
   ],
 };
 
