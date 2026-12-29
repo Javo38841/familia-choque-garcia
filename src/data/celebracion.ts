@@ -16,7 +16,7 @@ export const celebracion = {
   padres: ['Freddy Choque', 'Brunilda García'],
   /** Mensaje de los padres en la portada de la página; debajo van sus nombres. */
   dedicatoria: 'Querido hijo: que Dios bendiga y guíe cada uno de tus pasos, que nunca te falten la salud y la alegría, y que cumplas todos tus sueños. Estamos muy orgullosos de ti. Con todo nuestro amor, tus padres,',
-  /** Los días de la celebración caen todos en este mes; el calendario los marca con un corazón. */
+  /** Los días de la celebración caen todos en este mes; el calendario los marca con un círculo. */
   mes: 1,
   anio: 2027,
   eventos: [

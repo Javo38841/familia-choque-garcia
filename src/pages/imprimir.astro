@@ -121,7 +121,7 @@ const iconos: Record<Icono, string> = {
               {['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((d) => <b>{d}</b>)}
               {casillas.map((n) => (
                 <span>
-                  {c.eventos.some((e) => e.dia === n) && <svg viewBox="0 0 24 22"><path d="M12 21C-6 9 5-3 12 5c7-8 18 4 0 16Z" /></svg>}
+                  {c.eventos.some((e) => e.dia === n) && <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" /></svg>}
                   {n || ''}
                 </span>
               ))}
