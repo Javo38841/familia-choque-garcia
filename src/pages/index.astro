@@ -14,7 +14,6 @@ const familia = `${datos.nombre} ${datos.apellidos}`;
 const celebracion = datos.titulo;
 const fotoPortada: string | undefined = 'portada-yoan.jpg';
 
-const porConfirmar = 'Padrinos por confirmar.';
 // En todos los agradecimientos va primero el Sr. y después la Sra.
 const gracias = (sr: string, sra: string) => `Agradecemos al Sr. ${sr} y Sra. ${sra}.`;
 const carino = (que: string, sr: string, sra?: string) => `${que}: Con el cariño de Sr. ${sr}${sra ? ` y Sra. ${sra}` : ''}`;
@@ -26,13 +25,13 @@ const grupos: Tarjeta[] = [
   { nombre: 'Grupo Sorpresa', texto: gracias('Reynaldo Sánchez', 'Noelia Ramos'), foto: 'grupo-sorpresa.jpg' },
   { nombre: 'Real Dolor', texto: gracias('Carmelo Choque', 'Antonia García'), foto: 'grupo-real-dolor.jpg' },
   { nombre: 'Los Kuates', texto: gracias('Marco García', 'Vera Urrelo'), foto: 'grupo-los-kuates.jpg' },
-  { nombre: 'Nueva Esencia de Henry Mansilla', texto: `Nueva Esencia de Henry Mansilla. ${gracias('Freddy Choque Choque', 'Yanet Mamani Castro')}`, foto: 'grupo-henry-mansilla.jpg' },
-  { nombre: 'Erick y Los Chalas', texto: porConfirmar, foto: 'grupo-erikc-los-chalas.jpg' },
+  { nombre: 'Nueva Esencia de Henry Mansilla', texto: gracias('Freddy Choque Choque', 'Yanet Mamani Castro'), foto: 'grupo-henry-mansilla.jpg' },
+  { nombre: 'Erick y Los Chalas', texto: gracias('Gustavo Choque', 'Katherine Choque'), foto: 'grupo-erikc-los-chalas.jpg' },
 ];
 
 const equipo: Tarjeta[] = [
-  { nombre: 'Sonido', texto: `Sonido: ${porConfirmar}`, foto: 'equipo-sonido.jpg' },
-  { nombre: 'Chacho Megaproducciones', texto: 'Empresa audiovisual: Chacho Megaproducciones', foto: 'equipo-chacho.jpg' },
+  { nombre: 'Sonido', texto: 'Sonido: Cariño de los padres', foto: 'equipo-sonido.jpg' },
+  { nombre: 'Chacho Megaproducciones', texto: 'Empresa audiovisual Chacho Megaproducciones: Cariño de los padres', foto: 'equipo-chacho.jpg' },
 ];
 
 const listas: Lista[] = [
