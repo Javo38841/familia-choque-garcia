@@ -15,21 +15,23 @@ const celebracion = datos.titulo;
 const fotoPortada: string | undefined = 'portada-yoan.jpg';
 const fotoBloques: string | undefined = undefined;
 
-const padrinos = 'Agradecemos al señor Nombre Apellido y señora Nombre Apellido.';
+const porConfirmar = 'Padrinos por confirmar.';
 const gruposConfirmados: Tarjeta[] = [
   { nombre: 'Maroyu', texto: 'Agradecemos a Katherine Choque y Gustavo.', foto: 'grupo-maroyu.jpg' },
   { nombre: 'Enlace de Cochabamba', texto: 'Agradecemos a Luis De La Barra y Sonia Ezequiel.', foto: 'grupo-enlace.jpg' },
   { nombre: 'Grupo Sorpresa', texto: 'Agradecemos a Reynaldo Sánchez y Noelia Ramos.', foto: 'grupo-sorpresa.jpg' },
   { nombre: 'Real Dolor', texto: 'Agradecemos a Carmelo Choque y Antonia García.', foto: 'grupo-real-dolor.jpg' },
-  { nombre: 'Los Kuates', texto: 'Agradecemos a Marco García y Vera Urrelo.' },
+  { nombre: 'Los Kuates', texto: 'Agradecemos a Marco García y Vera Urrelo.', foto: 'grupo-los-kuates.jpg' },
+  { nombre: 'Erikc y su grupo internacional Los Chalas', texto: porConfirmar, foto: 'grupo-erikc-los-chalas.jpg' },
+  { nombre: 'Lakitas de Jaiña', texto: porConfirmar, foto: 'grupo-lakitas-de-jaina.jpg' },
 ];
 // Los que faltan se muestran como espacios marcados hasta completar los 18
-const grupos: Tarjeta[] = Array.from({ length: 18 }, (_, i) => gruposConfirmados[i] ?? { nombre: `Grupo ${i + 1}`, texto: padrinos });
+const grupos: Tarjeta[] = Array.from({ length: 18 }, (_, i) => gruposConfirmados[i] ?? { nombre: `Grupo ${i + 1}`, texto: porConfirmar });
 
 const equipo: Tarjeta[] = [
-  { nombre: 'Sonido', texto: 'Equipo de sonido, por el señor Nombre Apellido y señora.' },
-  { nombre: 'Audiovisual', texto: 'Empresa audiovisual, por el señor Nombre Apellido y señora.' },
-  { nombre: 'Fotografía', texto: 'Equipo fotográfico, por el señor Nombre Apellido y señora.' },
+  { nombre: 'Sonido', texto: porConfirmar },
+  { nombre: 'Chacho Megaproducciones', texto: 'Audiovisual: Chacho Megaproducciones.', foto: 'equipo-chacho.jpg' },
+  { nombre: 'Fotografía', texto: porConfirmar },
 ];
 
 const ejemplos = (cantidad: number) => Array.from({ length: cantidad }, (_, i) => `Sr. Nombre ${i + 1} y Sra. Nombre ${i + 1}`);
@@ -39,8 +41,19 @@ const listas: Lista[] = [
   { titulo: 'Cariño de Cerveza Corona', tono: 'crema', nombres: ejemplos(6) },
 ];
 
-const varios: Tarjeta[] = ['Limusina', 'Salón de eventos', 'Mojitos', 'Micheladas', 'Animador', 'Banda', 'Baile', 'Banquetería', 'Recuerdos']
-  .map((nombre) => ({ nombre, texto: `${nombre}, por el sr. Nombre y sra. Nombre.` }));
+const [de18, deGraduacion, deTorta] = datos.padrinos.map((p) => `${p.titulo}: ${p.nombres.join(' y ')}`);
+const varios: Tarjeta[] = [
+  { nombre: 'Padrinos de 18 Años', texto: de18 },
+  { nombre: 'Padrinos de Graduación', texto: deGraduacion },
+  { nombre: 'Torta', texto: deTorta, foto: 'varios-torta.jpg' },
+  { nombre: 'Decoración', texto: 'Decoración: con el cariño de sus padres, Freddy Choque y Brunilda García', foto: 'varios-decoracion.jpg' },
+  { nombre: 'Salón Paraíso', texto: `Salón de eventos ${datos.salon}: ${datos.direccion}`, foto: 'varios-salon-paraiso.jpg' },
+  { nombre: 'Perla Negra', texto: `Perla Negra, servicios gastronómicos. ${porConfirmar}`, foto: 'varios-perla-negra.jpg' },
+  { nombre: 'Mojitos Lik Oasis', texto: `Mojitos Lik Oasis. ${porConfirmar}`, foto: 'varios-mojitos-lik.jpg' },
+  { nombre: 'Cócteles', texto: `Cócteles. ${porConfirmar}`, foto: 'varios-cocteles.jpg' },
+  { nombre: 'Choclos', texto: `Choclos. ${porConfirmar}`, foto: 'varios-choclos.jpg' },
+  { nombre: 'Camión frigorífico', texto: `Camión frigorífico. ${porConfirmar}` },
+];
 
 const bloques = ['Bloque 1', 'Bloque 2', 'Bloque 3', 'Bloque 4', 'Bloque 5'];
 // ────────────────────────────────────────────────────────────────────────────
@@ -228,10 +241,7 @@ const franjas = tonosGrupos.map((tono, i) => ({ tono, tarjetas: grupos.slice(i *
 
   @media (max-width: 40rem) { .con-foto { aspect-ratio: 5 / 4; } }
 
-  /* En pantallas anchas, "varios" va 4 arriba y 5 abajo; en celular, 3 por fila */
-  @media (min-width: 48rem) {
-    .varios { grid-template-columns: repeat(20, 1fr); }
-    .varios li { grid-column: span 4; }
-    .varios li:nth-child(-n + 4) { grid-column: span 5; }
-  }
+  /* "Varios" son 10: 5 por fila en pantallas anchas y 2 en celular, para que no quede ninguno suelto */
+  .varios { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 48rem) { .varios { grid-template-columns: repeat(5, 1fr); } }
 </style>

@@ -53,7 +53,7 @@ const iconos: Record<Icono, string> = {
               <p>Salón<b>“{c.salon}”</b>{c.direccion}</p>
             </div>
             <ul class="padrinos">
-              {c.padrinos.map((p) => <li><b>Padrinos de {p.de}:</b>{p.nombres.map((n) => <span>{n}</span>)}</li>)}
+              {c.padrinos.map((p) => <li><b>{p.titulo}:</b>{p.nombres.map((n) => <span>{n}</span>)}</li>)}
             </ul>
             <p class="lugar">{c.ciudad}, {mes} {anio}</p>
           </article>
@@ -89,6 +89,7 @@ const iconos: Record<Icono, string> = {
             <h2>Recepción<br />Social</h2>
             <p class="mensaje">{c.recepcion}</p>
             <p class="salon">{c.salon}</p>
+            <p>{c.direccion}<br />{c.ciudad}</p>
             <img src={url('img/qr-pagina.svg')} alt="QR de la página" />
             <p class="escanea">Escanea para más información</p>
             <p class="pase"><span>Pase de entrada</span><span>N° de mesa</span><i></i></p>

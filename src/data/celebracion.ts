@@ -18,9 +18,9 @@ export const celebracion = {
   iniciales: ['Y', '18'],
   padres: ['Freddy Choque', 'Brunilda García'],
   fecha,
-  salon: 'Nombre del salón',
-  direccion: 'Dirección por confirmar',
-  ciudad: 'Ciudad, Chile',
+  salon: 'Paraíso',
+  direccion: 'Coquimbo 4324, sector Santa Rosa',
+  ciudad: 'Alto Hospicio, Chile',
   frase: 'Hay momentos en la vida que son especiales por sí solos, pero compartirlos con quienes queremos los hace inolvidables.',
   mensaje: 'Con la bendición de Dios y de mis padres, tengo el honor de invitarlos a celebrar mis 18 años.',
   recepcion: 'Los invitamos a compartir momentos especiales en el salón:',
@@ -30,10 +30,10 @@ export const celebracion = {
     { icono: 'musica', texto: 'Fiesta' },
   ] as { icono: Icono; texto: string }[],
   padrinos: [
-    { de: 'Torta', nombres: ['Sr. Nombre Apellido', 'Sra. Nombre Apellido'] },
-    { de: 'Brindis', nombres: ['Sr. Nombre Apellido', 'Sra. Nombre Apellido'] },
-    { de: 'Música', nombres: ['Sr. Nombre Apellido', 'Sra. Nombre Apellido'] },
-    { de: 'Recuerdos', nombres: ['Sr. Nombre Apellido', 'Sra. Nombre Apellido'] },
+    { titulo: 'Padrinos de 18 Años', nombres: ['Sr. Freddy Choque Ch.', 'Sra. Yanet Mamani'] },
+    { titulo: 'Padrinos de Graduación', nombres: ['Sr. Jaime Apala Vilca', 'Sra. Yohana Lutino Quispe'] },
+    { titulo: 'Padrinos de Torta', nombres: ['Sr. César García Mamani', 'Sra. Marta Mamani C.'] },
+    { titulo: 'Decoración (mis padres)', nombres: ['Sr. Freddy Choque', 'Sra. Brunilda García'] },
   ],
 };
 
